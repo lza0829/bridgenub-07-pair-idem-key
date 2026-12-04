@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+backend/data/
+backend/tests/_testdata/
+
+# Node / 前端构建产物
+node_modules/
+frontend/dist/
+
+# 临时与系统
+*.log
+.DS_Store

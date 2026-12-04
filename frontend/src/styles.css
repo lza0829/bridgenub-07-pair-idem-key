@@ -137,3 +137,18 @@ th { background: #eef3f9; color: var(--次); font-weight: 600; }
   .坞导 a { border-right: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
   .坞导 a.亮 { border-bottom-color: var(--洋红); }
 }
+
+/* 07 同键汇对面板 */
+.键行 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+.键标 { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--次); font-weight: 600; }
+.键框 {
+  width: 168px; padding: 9px 10px; border: 1px solid var(--线); border-radius: 8px;
+  font-size: 14px; color: var(--墨); background: #fff; font-family: inherit;
+}
+.键框:focus { outline: 2px solid var(--冰); border-color: var(--冰深); }
+.格 .项 b.小文 { font-size: 13px; font-weight: 700; word-break: break-all; line-height: 1.35; }
+td.等宽, .等宽 { font-family: "IBM Plex Mono", ui-monospace, Consolas, monospace; font-size: 12.5px; word-break: break-all; }
+.对拍表 td { vertical-align: top; }
+.对拍表 td:first-child { color: var(--次); font-weight: 600; white-space: nowrap; }
+.卡 h3 .过, .卡 h3 .漂 { font-size: 13px; margin-left: 8px; }
+ul.漂 { color: var(--洋红); padding-left: 20px; line-height: 1.7; }

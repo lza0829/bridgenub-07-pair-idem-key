@@ -75,8 +75,12 @@ CREATE TABLE IF NOT EXISTS 空桩 (
 
 def 演示清台(c) -> dict:
     初始化(c)
-    for t in ("拆缆账", "通断试", "挂缆单", "桥盘台", "对端口", "网域袋"):
-        c.execute(f"DELETE FROM {t}")
+    现有表 = {
+        r[0] for r in c.execute("SELECT name FROM sqlite_master WHERE type='table'").fetchall()
+    }
+    for t in ("并对流水", "并对索引", "拆缆账", "通断试", "挂缆单", "桥盘台", "对端口", "网域袋"):
+        if t in 现有表:  # 汇对表由 07 模块建；未初始化时跳过，核心清台不依赖它
+            c.execute(f"DELETE FROM {t}")
     ts = 现在()
     c.execute(
         "INSERT INTO 网域袋(域号,名,态,入册时) VALUES(?,?,?,?)",

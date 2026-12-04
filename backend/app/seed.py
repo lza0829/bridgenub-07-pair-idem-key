@@ -1,5 +1,5 @@
 from app.db import 连接
-from app.modules import 桥纽栈
+from app.modules import 桥纽栈, 对端幂等键
 
 空桩说明 = {
     "对端半截回滚": "空桩待实装",
@@ -8,7 +8,7 @@ from app.modules import 桥纽栈
     "拆桥封印写": "空桩待实装",
     "忙点拆缆拒": "空桩待实装",
     "跨域串挂禁": "空桩待实装",
-    "对端幂等键": "空桩待实装",
+    "对端幂等键": "已实装：同请求键汇对恒一，抽键/半截拦红",
     "桥口容量闸": "空桩待实装",
     "维护冻挂写": "空桩待实装",
     "邻域挂缆禁串": "空桩待实装",
@@ -26,18 +26,25 @@ from app.modules import 桥纽栈
     "口掩码继承": "空桩待实装"
 }
 
+
 def 初始化库() -> None:
     c = 连接()
     try:
         桥纽栈.初始化(c)
+        # 07 对端幂等键的索引/流水表先建，演示清台才能连同汇对账一起清。
+        对端幂等键.初始化汇对(c)
         for 名, 说明 in 空桩说明.items():
+            态 = "实装" if 名 == "对端幂等键" else "空"
             c.execute(
-                "INSERT OR IGNORE INTO 空桩(名,说明,态) VALUES(?,?,?)",
-                (名, 说明, "空"),
+                "INSERT INTO 空桩(名,说明,态) VALUES(?,?,?) "
+                "ON CONFLICT(名) DO UPDATE SET 说明=excluded.说明, 态=excluded.态",
+                (名, 说明, 态),
             )
         if c.execute("SELECT COUNT(*) FROM 网域袋").fetchone()[0] == 0:
             桥纽栈.演示清台(c)
         else:
             c.commit()
+        # 拉起核收：半写未提交的汇对残态立阻断墓碑，同键禁第二对。
+        对端幂等键.拉起核收(c)
     finally:
         c.close()
